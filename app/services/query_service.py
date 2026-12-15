@@ -1,0 +1,62 @@
+
+import logging
+
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.database.schema import get_database_schema
+from app.database.executor import execute_query
+from app.llm.sql_chain import generate_sql
+from app.validators.sql_validator import validate_sql
+
+
+logger = logging.getLogger(__name__)
+
+
+def answer_question(question: str) -> dict:
+    """Convert a question into SQL, validate it, and execute it."""
+
+    try:
+        # 1. Retrieve database schema.
+        schema = get_database_schema()
+
+        # 2. Generate SQL using Gemini.
+        generated = generate_sql(question)
+
+        # 3. Validate the generated SQL.
+        validated_sql = validate_sql(
+            generated.sql,
+            set(schema.keys()),
+        )
+
+        # 4. Execute the validated SQL.
+        results = execute_query(validated_sql)
+
+        # 5. Return the complete response.
+        return {
+            "question": question,
+            "sql": validated_sql,
+            "explanation": generated.explanation,
+            "results": results,
+        }
+
+    except ValueError as error:
+        return {
+            "question": question,
+            "error": str(error),
+        }
+
+    except SQLAlchemyError:
+        logger.exception("Database operation failed")
+
+        return {
+            "question": question,
+            "error": "The database could not execute the query.",
+        }
+
+    except Exception:
+        logger.exception("Unexpected DataPilot error")
+
+        return {
+            "question": question,
+            "error": "Something went wrong while processing your question.",
+        }
