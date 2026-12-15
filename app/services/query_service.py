@@ -22,7 +22,14 @@ def answer_question(question: str) -> dict:
         # 2. Generate SQL using Gemini.
         generated = generate_sql(question)
 
-        # 3. Validate the generated SQL.
+        # 3. Check whether Gemini could generate a query.
+        if not generated.sql or not generated.sql.strip():
+            return {
+                "question": question,
+                "error": generated.explanation,
+            }
+
+        # 4. Validate the generated SQL.
         validated_sql = validate_sql(
             generated.sql,
             set(schema.keys()),
