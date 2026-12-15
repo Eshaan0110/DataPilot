@@ -13,8 +13,12 @@ def build_sql_chain():
     return sql_prompt | llm
 
 
-def generate_sql(question: str) -> SQLGeneration:
-    """Generate SQL and an explanation from a user question."""
+
+def generate_sql(
+    question: str,
+    chat_history: str = "",
+    ) -> SQLGeneration:
+    """Generate SQL using the current question and conversation context."""
 
     schema = get_database_schema()
 
@@ -24,5 +28,6 @@ def generate_sql(question: str) -> SQLGeneration:
         {
             "schema": str(schema),
             "question": question,
+            "chat_history": chat_history,
         }
     )

@@ -24,17 +24,29 @@ sql_prompt = ChatPromptTemplate.from_messages(
 
             """
         ),
+        
         (
-          "human",
+            "human",
             """
+            Recent conversation:
+            {chat_history}
+
             Database schema:
             {schema}
 
-            User question:
+            Current user question:
             {question}
 
+            Use the conversation to understand references
+            such as "it", "that", "second highest", or
+            "what about the other city".
+
+            Treat the current question as the main request.
+            Use previous messages only to resolve its context.
+
             Generate the SQL query.
-            """  
+            """
         ),
+
     ]
 )
