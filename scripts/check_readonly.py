@@ -1,7 +1,7 @@
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.database import engine
-
 
 with engine.connect() as connection:
     try:
@@ -10,6 +10,6 @@ with engine.connect() as connection:
         )
         print("WARNING: DELETE was allowed!")
 
-    except Exception as error:
+    except SQLAlchemyError as error:
         print("SUCCESS: DELETE blocked!")
         print("Error:", error)

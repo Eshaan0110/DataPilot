@@ -1,7 +1,7 @@
 [project]
 name = "datapilot"
 version = "0.1.0"
-description = "Add your description here"
+description = "An intelligent natural-language data analyst powered by LangChain, Gemini, and PostgreSQL."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 
+
 class SQLGeneration(BaseModel):
     """Structured response returned by the SQL generation model"""
 

@@ -60,7 +60,7 @@ def create_chart(dataframe: pd.DataFrame):
     # Improve chart appearance.
     figure.update_layout(
         height=400,
-        margin=dict(l=20, r=20, t=60, b=20),
+        margin={"l": 20, "r": 20, "t": 60, "b": 20},
         xaxis_title=None,
         yaxis_title=None,
     )

@@ -1,5 +1,7 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
+
 from app.core.config import settings
+
 
 def get_llm():
     """Create and return our gemini chat model"""

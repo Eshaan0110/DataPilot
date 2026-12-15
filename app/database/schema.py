@@ -1,5 +1,7 @@
 from sqlalchemy import inspect
+
 from app.core.database import engine
+
 
 def get_database_schema():
     """Retrieve tables, columns and relationships from the database."""

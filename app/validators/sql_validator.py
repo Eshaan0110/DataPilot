@@ -25,8 +25,7 @@ def validate_sql(
 
     # Only SELECT queries are permitted.
     if not isinstance(parsed, exp.Select):
-        raise ValueError("Only SELECT queries are allowed.")
-
+        raise ValueError("Only SELECT queries are allowed.")  # noqa: TRY004
     # Prevent SELECT INTO from creating new tables.
     if parsed.args.get("into") is not None:
         raise ValueError("SELECT INTO is not allowed.")

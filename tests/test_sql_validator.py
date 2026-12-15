@@ -3,7 +3,6 @@ import pytest
 
 from app.validators.sql_validator import validate_sql
 
-
 ALLOWED_TABLES = {
     "customers",
     "products",

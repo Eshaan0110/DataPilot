@@ -3,12 +3,11 @@ import logging
 
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.database.schema import get_database_schema
 from app.database.executor import execute_query
+from app.database.schema import get_database_schema
 from app.llm.sql_chain import generate_sql
-from app.validators.sql_validator import validate_sql
 from app.services.analysis_service import generate_insights
-
+from app.validators.sql_validator import validate_sql
 
 logger = logging.getLogger(__name__)
 

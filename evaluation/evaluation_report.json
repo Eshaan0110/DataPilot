@@ -1,12 +1,12 @@
 {
     "total_questions": 5,
-    "execution_successes": 4,
-    "exact_matches": 2,
-    "value_matches": 4,
-    "execution_success_rate": 80.0,
-    "exact_accuracy": 40.0,
-    "value_accuracy": 80.0,
-    "average_latency_seconds": 6.84,
+    "execution_successes": 5,
+    "exact_matches": 3,
+    "value_matches": 5,
+    "execution_success_rate": 100.0,
+    "exact_accuracy": 60.0,
+    "value_accuracy": 100.0,
+    "average_latency_seconds": 7.85,
     "individual_results": [
         {
             "id": 1,
@@ -14,7 +14,7 @@
             "execution_success": true,
             "exact_match": false,
             "value_match": true,
-            "latency": 7.956176300009247,
+            "latency": 2.98468039999716,
             "expected_result": [
                 {
                     "customer_count": 5
@@ -33,7 +33,7 @@
             "execution_success": true,
             "exact_match": true,
             "value_match": true,
-            "latency": 9.868340799992438,
+            "latency": 9.989474500005599,
             "expected_result": [
                 {
                     "city": "Bangalore",
@@ -75,18 +75,23 @@
         {
             "id": 3,
             "question": "Which product has the highest price?",
-            "execution_success": false,
-            "exact_match": false,
-            "value_match": false,
-            "latency": 2.4764375000377186,
+            "execution_success": true,
+            "exact_match": true,
+            "value_match": true,
+            "latency": 12.043212999997195,
             "expected_result": [
                 {
                     "name": "Laptop",
                     "price": 65000
                 }
             ],
-            "actual_result": null,
-            "error": "Something went wrong while processing your question."
+            "actual_result": [
+                {
+                    "name": "Laptop",
+                    "price": "65000.00"
+                }
+            ],
+            "generated_sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 1"
         },
         {
             "id": 4,
@@ -94,7 +99,7 @@
             "execution_success": true,
             "exact_match": false,
             "value_match": true,
-            "latency": 3.884327100007795,
+            "latency": 11.286180200055242,
             "expected_result": [
                 {
                     "id": 4,
@@ -119,7 +124,7 @@
             "execution_success": true,
             "exact_match": true,
             "value_match": true,
-            "latency": 10.032974300032947,
+            "latency": 2.9425764000043273,
             "expected_result": [
                 {
                     "total_quantity_sold": 16

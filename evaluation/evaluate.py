@@ -6,7 +6,6 @@ from pathlib import Path
 
 from app.services.query_service import answer_question
 
-
 # --------------------------------------------------
 # 1. FILE LOCATIONS
 # --------------------------------------------------
@@ -142,7 +141,7 @@ def evaluate_question(test_case: dict) -> dict:
             "generated_sql": response.get("sql"),
         }
 
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         latency = time.perf_counter() - start_time
 
         return {

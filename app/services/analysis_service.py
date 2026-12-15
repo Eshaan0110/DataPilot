@@ -1,11 +1,10 @@
 
 import json
 
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
 
 from app.llm.model import get_llm
-
 
 insight_prompt = ChatPromptTemplate.from_messages(
     [
@@ -73,5 +72,5 @@ def generate_insights(question: str, results: list[dict]) -> str:
             }
         )
 
-    except Exception:
+    except Exception:  # noqa: BLE001
         return "The query succeeded, but AI insights could not be generated."
