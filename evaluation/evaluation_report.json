@@ -1,0 +1,136 @@
+{
+    "total_questions": 5,
+    "execution_successes": 4,
+    "exact_matches": 2,
+    "value_matches": 4,
+    "execution_success_rate": 80.0,
+    "exact_accuracy": 40.0,
+    "value_accuracy": 80.0,
+    "average_latency_seconds": 6.84,
+    "individual_results": [
+        {
+            "id": 1,
+            "question": "How many customers are there?",
+            "execution_success": true,
+            "exact_match": false,
+            "value_match": true,
+            "latency": 7.956176300009247,
+            "expected_result": [
+                {
+                    "customer_count": 5
+                }
+            ],
+            "actual_result": [
+                {
+                    "count": 5
+                }
+            ],
+            "generated_sql": "SELECT COUNT(*) FROM customers"
+        },
+        {
+            "id": 2,
+            "question": "How many customers are in each city?",
+            "execution_success": true,
+            "exact_match": true,
+            "value_match": true,
+            "latency": 9.868340799992438,
+            "expected_result": [
+                {
+                    "city": "Bangalore",
+                    "customer_count": 1
+                },
+                {
+                    "city": "Chennai",
+                    "customer_count": 1
+                },
+                {
+                    "city": "Delhi",
+                    "customer_count": 1
+                },
+                {
+                    "city": "Mumbai",
+                    "customer_count": 2
+                }
+            ],
+            "actual_result": [
+                {
+                    "city": "Delhi",
+                    "customer_count": 1
+                },
+                {
+                    "city": "Chennai",
+                    "customer_count": 1
+                },
+                {
+                    "city": "Bangalore",
+                    "customer_count": 1
+                },
+                {
+                    "city": "Mumbai",
+                    "customer_count": 2
+                }
+            ],
+            "generated_sql": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city"
+        },
+        {
+            "id": 3,
+            "question": "Which product has the highest price?",
+            "execution_success": false,
+            "exact_match": false,
+            "value_match": false,
+            "latency": 2.4764375000377186,
+            "expected_result": [
+                {
+                    "name": "Laptop",
+                    "price": 65000
+                }
+            ],
+            "actual_result": null,
+            "error": "Something went wrong while processing your question."
+        },
+        {
+            "id": 4,
+            "question": "Show all pending orders.",
+            "execution_success": true,
+            "exact_match": false,
+            "value_match": true,
+            "latency": 3.884327100007795,
+            "expected_result": [
+                {
+                    "id": 4,
+                    "customer_id": 3,
+                    "order_date": "2026-11-12",
+                    "status": "pending"
+                }
+            ],
+            "actual_result": [
+                {
+                    "id": 4,
+                    "customer_id": 3,
+                    "order_date": "2026-11-12",
+                    "status": "pending"
+                }
+            ],
+            "generated_sql": "SELECT id, customer_id, order_date, status FROM orders WHERE status = 'pending'"
+        },
+        {
+            "id": 5,
+            "question": "What is the total quantity of products sold?",
+            "execution_success": true,
+            "exact_match": true,
+            "value_match": true,
+            "latency": 10.032974300032947,
+            "expected_result": [
+                {
+                    "total_quantity_sold": 16
+                }
+            ],
+            "actual_result": [
+                {
+                    "total_quantity_sold": 16
+                }
+            ],
+            "generated_sql": "SELECT SUM(quantity) AS total_quantity_sold FROM order_items"
+        }
+    ]
+}

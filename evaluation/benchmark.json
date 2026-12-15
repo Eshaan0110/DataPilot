@@ -1,0 +1,70 @@
+
+[
+  {
+    "id": 1,
+    "question": "How many customers are there?",
+    "expected_result": [
+      {
+        "customer_count": 5
+      }
+    ],
+    "category": "aggregation"
+  },
+  {
+    "id": 2,
+    "question": "How many customers are in each city?",
+    "expected_result": [
+      {
+        "city": "Bangalore",
+        "customer_count": 1
+      },
+      {
+        "city": "Chennai",
+        "customer_count": 1
+      },
+      {
+        "city": "Delhi",
+        "customer_count": 1
+      },
+      {
+        "city": "Mumbai",
+        "customer_count": 2
+      }
+    ],
+    "category": "grouping"
+  },
+  {
+    "id": 3,
+    "question": "Which product has the highest price?",
+    "expected_result": [
+      {
+        "name": "Laptop",
+        "price": 65000
+      }
+    ],
+    "category": "sorting"
+  },
+  {
+    "id": 4,
+    "question": "Show all pending orders.",
+    "expected_result": [
+      {
+        "id": 4,
+        "customer_id": 3,
+        "order_date": "2026-11-12",
+        "status": "pending"
+      }
+    ],
+    "category": "filtering"
+  },
+  {
+    "id": 5,
+    "question": "What is the total quantity of products sold?",
+    "expected_result": [
+      {
+        "total_quantity_sold": 16
+      }
+    ],
+    "category": "aggregation"
+  }
+]
